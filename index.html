@@ -3,96 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HydroMonitor — IoT-Based Micro-Hydropower Monitoring System</title>
+  <title>HydroMonitor — Micro-Hydropower Monitoring System</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Global Ambient Turbine Background Layer -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-bg-image"></div>
-    <div class="ambient-bg-overlay"></div>
+  <!-- Airy Ice-Blue Frosted Atmosphere -->
+  <div class="sky-canvas" aria-hidden="true">
+    <div class="sky-beam beam-1"></div>
+    <div class="sky-beam beam-2"></div>
+    <div class="sky-orb orb-1"></div>
+    <div class="sky-orb orb-2"></div>
   </div>
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Stack -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- =========================================================
-       LOGIN VIEW
+       LOGIN VIEW — Landscape Obsidian Glass over Actual Turbine Photo
   ========================================================== -->
   <section id="login-view" class="login-view" aria-label="HydroMonitor Login">
-    <div class="login-backdrop-card">
-      <div class="login-brand-panel">
-        <div class="login-demo-chip">
+    <!-- Untouched Original Uploaded Water Turbine Photo Layer -->
+    <div class="login-photo-layer" aria-hidden="true"></div>
+    <div class="login-photo-vignette" aria-hidden="true"></div>
+
+    <div class="login-landscape-container">
+      <!-- Left: Minimal Unobtrusive Brand Caption Over Open Turbine Photo -->
+      <div class="login-photo-caption">
+        <div class="login-caption-badge">
           <span class="pulse-dot"></span>
-          FRONTEND PROTOTYPE &bull; DEMO MODE
+          <span>HydroMonitor &bull; Capstone Prototype</span>
         </div>
-
-        <div class="login-logo-row">
-          <img src="assets/logo.png" alt="HydroMonitor Logo" class="login-logo-img" />
-          <div>
-            <h1 class="login-brand-title">HydroMonitor</h1>
-            <p class="login-brand-sub">IoT-Based Micro-Hydropower Monitoring System</p>
-          </div>
-        </div>
-
-        <p class="login-tagline">Monitoring Water. Generating Power. Empowering Shelters.</p>
-
-        <div class="login-capstone-box">
-          <span class="capstone-label">Capstone Research Prototype</span>
-          <p>Design and Development of an IoT-Based Recyclable Micro-Hydropower System with Fuzzy Logic Performance Monitoring for Shelter Lighting.</p>
-        </div>
-
-        <div class="login-highlights">
-          <div class="highlight-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            <span>Simulated Telemetry</span>
-          </div>
-          <div class="highlight-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><path d="M12 17v5"/></svg>
-            <span>Fuzzy Logic Demo</span>
-          </div>
-          <div class="highlight-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <span>Shelter Lighting Ready</span>
-          </div>
-        </div>
+        <h1 class="login-caption-title">Micro-Hydropower<br />Monitoring System</h1>
+        <p class="login-caption-sub">Monitoring Water. Generating Power. Empowering Shelters.</p>
       </div>
 
-      <div class="login-form-panel">
-        <div class="login-form-header">
-          <h2>Welcome Back</h2>
-          <p>Sign in to access the micro-hydropower monitoring dashboard.</p>
+      <!-- Right: Floating Obsidian Glass Login Card (Adapted from Reference) -->
+      <div id="login-glass-card" class="login-glass-card">
+        <button type="button" id="login-theme-toggle" class="login-theme-btn" title="Switch to Light / Dark mode" aria-label="Toggle Light or Dark mode">
+          <svg id="login-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg id="login-moon-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <div class="login-card-brand">
+          <div class="login-emblem">
+            <img src="assets/logo.png" alt="HydroMonitor Logo" class="login-logo-img" />
+          </div>
+          <h2 id="login-greeting">Welcome back</h2>
+          <p class="login-card-subtitle">Sign in to HydroMonitor</p>
         </div>
 
         <form id="login-form" class="login-form" novalidate>
-          <div class="form-group">
-            <label for="login-username">Username or Email</label>
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="login-field">
+            <label for="login-username">Email address or Username</label>
+            <div class="login-input-wrap">
+              <span class="login-field-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               </span>
               <input
                 type="text"
                 id="login-username"
                 name="username"
-                placeholder="admin or admin@hydromonitor.demo"
+                placeholder="admin@hydromonitor.demo"
                 autocomplete="username"
                 required
               />
             </div>
           </div>
 
-          <div class="form-group">
+          <div class="login-field">
             <label for="login-password">Password</label>
-            <div class="input-wrapper">
-              <span class="input-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div class="login-input-wrap">
+              <span class="login-field-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
               </span>
               <input
                 type="password"
@@ -102,126 +90,68 @@
                 autocomplete="current-password"
                 required
               />
-              <button type="button" id="toggle-password-btn" class="toggle-password-btn" aria-label="Show password">
-                <svg id="eye-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg id="eye-closed-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              <button type="button" id="toggle-password-btn" class="login-eye-btn" aria-label="Show or hide password">
+                <svg id="eye-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-closed-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
               </button>
             </div>
           </div>
 
-          <div class="login-options-row">
-            <label class="checkbox-label">
+          <div class="login-meta-row">
+            <label class="login-remember">
               <input type="checkbox" id="remember-me" />
-              <span>Remember Me</span>
+              <span>Remember me</span>
             </label>
-            <button type="button" id="fill-demo-btn" class="text-link-btn">Fill Demo Account</button>
+            <button type="button" id="fill-demo-btn" class="login-gold-link">Fill demo account</button>
           </div>
 
           <div id="login-error" class="login-error hidden" role="alert"></div>
 
-          <button type="submit" class="btn btn-primary btn-full login-submit-btn">
-            <span>Sign In to Dashboard</span>
+          <button type="submit" class="login-gold-btn">
+            <span>Login</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </form>
 
-        <div class="demo-credentials-card">
-          <div class="demo-cred-header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>Demo Account (Prototype Only)</span>
+        <div class="login-divider">
+          <span>demo access</span>
+        </div>
+
+        <div class="login-demo-row">
+          <div class="login-demo-pill">
+            <span class="demo-k">User</span>
+            <code>admin</code>
           </div>
-          <div class="demo-cred-values">
-            <span><strong>User:</strong> <code>admin</code> or <code>admin@hydromonitor.demo</code></span>
-            <span><strong>Password:</strong> <code>hydro2026</code></span>
+          <div class="login-demo-pill">
+            <span class="demo-k">Pass</span>
+            <code>hydro2026</code>
           </div>
         </div>
+
+        <p class="login-card-footnote">
+          IoT Micro-Hydropower &bull; <span>Frontend Prototype</span>
+        </p>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       MAIN APPLICATION SHELL
+       MAIN APPLICATION SHELL — FlowHub-Inspired Airy Glass Layout
   ========================================================== -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Mobile Sidebar Overlay -->
     <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
-    <!-- Top Header -->
-    <header class="top-header">
-      <div class="header-left">
-        <button id="mobile-menu-btn" class="icon-glass-btn mobile-only" aria-label="Toggle Navigation Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <div class="header-brand" data-nav="dashboard" role="button" tabindex="0">
-          <img src="assets/logo.png" alt="HydroMonitor" class="header-logo-img" />
-          <div class="header-brand-text">
-            <div class="brand-name-wrap">
-              <span class="header-brand-name">HydroMonitor</span>
-              <span class="demo-pill-header">DEMO DATA</span>
-            </div>
-            <span class="header-brand-sub">IoT-Based Micro-Hydropower Monitoring System</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-right">
-        <div id="header-system-status" class="status-pill status-online" title="Simulated system connectivity status">
-          <span class="status-dot"></span>
-          <span id="header-system-status-text">System Online</span>
-        </div>
-
-        <div class="datetime-pill" title="Current local date and time">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span id="live-datetime">--</span>
-        </div>
-
-        <div class="notif-wrapper">
-          <button id="header-notif-btn" class="icon-glass-btn" aria-label="Notifications">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span id="header-notif-badge" class="notif-badge">3</span>
-          </button>
-          <div id="notif-dropdown" class="notif-dropdown hidden">
-            <div class="notif-dropdown-header">
-              <span>Notifications</span>
-              <button type="button" class="text-link-btn" data-nav="alerts">View All</button>
-            </div>
-            <div id="notif-dropdown-list" class="notif-dropdown-list"></div>
-          </div>
-        </div>
-
-        <div class="profile-wrapper">
-          <button id="header-profile-btn" class="profile-pill" aria-label="User Profile">
-            <span id="header-avatar" class="profile-avatar">AD</span>
-            <div class="profile-meta">
-              <span id="header-user-name" class="profile-name">Engr. Alex Rivera</span>
-              <span class="profile-role">Capstone Lead</span>
-            </div>
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div id="profile-dropdown" class="profile-dropdown hidden">
-            <div class="profile-dropdown-info">
-              <strong id="dropdown-user-name">Engr. Alex Rivera</strong>
-              <span id="dropdown-user-email">admin@hydromonitor.demo</span>
-            </div>
-            <button type="button" class="dropdown-item" data-nav="settings">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>Profile &amp; Settings</span>
-            </button>
-            <button type="button" class="dropdown-item danger" id="dropdown-logout-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              <span>Logout</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Workspace Layout: Sidebar + Main Content -->
-    <div class="workspace-body">
-      <!-- Floating Glassmorphic Sidebar -->
+    <div class="app-frame">
+      <!-- Floating Left Light-Frost Sidebar -->
       <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
-        <div class="sidebar-top-controls">
-          <span class="sidebar-section-label">Navigation</span>
+        <div class="sidebar-brand-head">
+          <div class="sidebar-brand" data-nav="dashboard" role="button" tabindex="0">
+            <img src="assets/logo.png" alt="HydroMonitor Logo" class="sidebar-logo-img" />
+            <div class="sidebar-brand-copy">
+              <span class="sidebar-brand-name">HydroMonitor</span>
+              <span class="sidebar-brand-kicker">CLEAN HYDRO POWER</span>
+            </div>
+          </div>
           <button id="sidebar-collapse-btn" class="sidebar-collapse-btn desktop-only" title="Collapse or expand sidebar" aria-label="Collapse sidebar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -230,90 +160,158 @@
         <nav class="sidebar-nav">
           <button class="nav-item active" data-nav="dashboard" title="Dashboard">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
             </span>
             <span class="nav-label">Dashboard</span>
           </button>
 
           <button class="nav-item" data-nav="monitoring" title="Real-Time Monitoring">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </span>
             <span class="nav-label">Real-Time Monitoring</span>
           </button>
 
           <button class="nav-item" data-nav="history" title="Historical Records">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
             </span>
             <span class="nav-label">Historical Records</span>
           </button>
 
           <button class="nav-item" data-nav="fuzzy" title="Fuzzy Logic Assessment">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
             </span>
-            <span class="nav-label">Fuzzy Logic Assessment</span>
+            <span class="nav-label">Fuzzy Logic</span>
           </button>
 
           <button class="nav-item" data-nav="alerts" title="Alerts &amp; Notifications">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </span>
-            <span class="nav-label">Alerts &amp; Notifications</span>
+            <span class="nav-label">Alerts &amp; Notices</span>
             <span id="sidebar-alert-badge" class="sidebar-badge">3</span>
           </button>
 
           <button class="nav-item" data-nav="settings" title="Settings">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </span>
             <span class="nav-label">Settings</span>
           </button>
         </nav>
 
+        <!-- Theme Mode Toggle (Sidebar Quick Switch) -->
+        <button type="button" id="sidebar-theme-btn" class="sidebar-theme-btn" title="Switch Light / Dark Mode" aria-label="Toggle Light or Dark Mode">
+          <span class="nav-icon">
+            <svg id="sidebar-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg id="sidebar-moon-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span id="sidebar-theme-label" class="nav-label">Light Mode</span>
+          <span class="theme-switch-pill" aria-hidden="true"><span class="theme-switch-knob"></span></span>
+        </button>
+
+        <!-- User Profile (Placed Directly Above Logout) -->
+        <div class="sidebar-profile-wrapper">
+          <button id="header-profile-btn" class="sidebar-profile-btn" aria-label="User Profile" title="Profile &amp; Settings">
+            <span id="header-avatar" class="profile-avatar">AR</span>
+            <div class="profile-meta">
+              <span id="header-user-name" class="profile-name">Alex Rivera</span>
+              <span class="profile-role">Shelter Operator</span>
+            </div>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <div id="profile-dropdown" class="profile-dropdown sidebar-profile-dropdown hidden">
+            <div class="profile-dropdown-info">
+              <strong id="dropdown-user-name">Alex Rivera</strong>
+              <span id="dropdown-user-email">admin@hydromonitor.demo</span>
+            </div>
+            <button type="button" class="dropdown-item" data-nav="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Profile &amp; Settings</span>
+            </button>
+            <button type="button" class="dropdown-item danger" id="dropdown-logout-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
         <div class="sidebar-footer">
           <button id="sidebar-logout-btn" class="nav-item nav-logout" title="Logout">
             <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             </span>
             <span class="nav-label">Logout</span>
           </button>
         </div>
       </aside>
 
-      <!-- Main Content Pages Container -->
-      <main class="main-content">
+      <!-- Right Workspace Column: Scrollable Main Content -->
+      <div class="workspace-column">
+        <header class="top-header mobile-only">
+          <div class="header-left">
+            <button id="mobile-menu-btn" class="icon-soft-btn" aria-label="Toggle Navigation Menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
 
-        <!-- =====================================================
-             PAGE 1: DASHBOARD
-        ====================================================== -->
-        <section id="page-dashboard" class="page-section active">
-          <!-- Hero Showcase with Real Water Turbine Background -->
-          <div class="dashboard-hero">
-            <div class="hero-bg-layer" aria-hidden="true"></div>
-            <div class="hero-scrim" aria-hidden="true"></div>
+        <!-- Main Workspace Pages -->
+        <main class="main-content">
 
-            <div class="hero-content-grid">
-              <div class="hero-left">
-                <div class="hero-badges-row">
-                  <span class="demo-data-badge">
-                    <span class="pulse-dot"></span>
-                    SIMULATED DEMO DATA
-                  </span>
-                  <span class="shelter-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-                    <span id="hero-shelter-status">Shelter Lighting: Active</span>
-                  </span>
+          <!-- =====================================================
+               PAGE 1: DASHBOARD (FlowHub Airy Rhythm + Turbine Hero)
+          ====================================================== -->
+          <section id="page-dashboard" class="page-section active">
+            <!-- Page Header Row (FlowHub Style) -->
+            <div class="dash-page-header">
+              <div>
+                <h1 class="dash-main-title">Micro-Hydropower Monitoring Dashboard</h1>
+                <p id="hero-greeting-line" class="dash-main-sub">Good evening, Alex — live recyclable turbine insights for brighter shelter lighting.</p>
+              </div>
+              <div class="dash-header-controls">
+                <div class="date-pill-light" title="Current local date and time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span id="live-datetime">--</span>
+                </div>
+                <select id="dash-scenario-select" class="pill-select" aria-label="Demo Scenario">
+                  <option value="normal">Demo: Normal Flow (Good)</option>
+                  <option value="slow">Demo: Low Flow (Moderate)</option>
+                  <option value="low_battery">Demo: Low Battery</option>
+                  <option value="stopped">Demo: Turbine Stopped</option>
+                  <option value="offline">Demo: ESP32 Offline</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Scenic Hero Card Using Actual Uploaded Water Turbine Photo -->
+            <div class="hero-photo-banner">
+              <div class="hero-bg-layer" aria-hidden="true"></div>
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-banner-inner">
+                <div class="hero-banner-left">
+                  <div class="hero-chip-row">
+                    <span class="hero-glass-chip">
+                      <span class="pulse-dot"></span>
+                      Simulated Demo Data
+                    </span>
+                    <button type="button" id="hero-shelter-chip" class="hero-glass-chip warm interactive-chip" data-action="toggle-shelter-load" title="Click to toggle Shelter LED Load (3 Lamps / Eco Mode)">
+                      <span id="hero-bulb-dot" class="warm-dot"></span>
+                      <span id="hero-shelter-status">Shelter Lighting: 3 LED Lamps Active</span>
+                    </button>
+                  </div>
+                  <h2 class="hero-banner-heading">Recyclable Micro-Hydro Station #1</h2>
+                  <p id="hero-human-summary" class="hero-banner-copy">
+                    Water flow is steady and the turbine is smoothly powering 3 shelter LED lamps with ~9.6 hrs of battery reserve.
+                  </p>
                 </div>
 
-                <h1 class="hero-title">Micro-Hydropower<br />Monitoring Dashboard</h1>
-                <p class="hero-tagline">Monitoring Water. Generating Power. Empowering Shelters.</p>
-
-                <div class="hero-status-row">
-                  <div id="hero-turbine-card" class="turbine-status-card status-running">
+                <div class="hero-banner-right">
+                  <div id="hero-turbine-card" class="turbine-status-card status-running clickable-card" data-action="cycle-turbine" role="button" tabindex="0" title="Click to cycle Turbine state (Running / Slow / Stopped)">
                     <div class="turbine-status-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                      <svg id="rpm-rotor-icon" class="spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4m-2.93-7.07-2.83 2.83m-8.48 8.48-2.83 2.83m0-14.14 2.83 2.83m8.48 8.48 2.83 2.83"/></svg>
                     </div>
                     <div class="turbine-status-text">
                       <span class="ts-label">Turbine Status</span>
@@ -323,31 +321,353 @@
                       </div>
                     </div>
                   </div>
-
-                  <div class="hero-quick-scenario">
-                    <label for="dash-scenario-select">Demo Mode</label>
-                    <select id="dash-scenario-select" class="glass-select">
-                      <option value="normal">Normal Flow (Good)</option>
-                      <option value="slow">Low Flow (Moderate)</option>
-                      <option value="low_battery">Low Battery (Warning)</option>
-                      <option value="stopped">Turbine Stopped (Poor)</option>
-                      <option value="offline">ESP32 Disconnected</option>
-                    </select>
+                  <div class="hero-reserve-glass clickable-card" data-nav="monitoring" role="button" tabindex="0" title="Open Real-Time Monitoring">
+                    <span>Shelter Reserve</span>
+                    <strong id="impact-runtime">~9.6 hrs</strong>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <!-- Floating Power Trend Chart inside Hero -->
-              <div class="glass-card hero-chart-card">
-                <div class="card-header-row">
-                  <div class="card-title-group">
-                    <span class="card-icon-badge blue">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                    </span>
-                    <div>
-                      <h3>Power &amp; RPM Trend</h3>
-                      <span class="card-sub-demo">Demo Data &bull; Last 24 Hours</span>
+            <!-- ===================================================
+                 MAIN HIGHLIGHT: FUZZY LOGIC PERFORMANCE SPOTLIGHT
+            ==================================================== -->
+            <article id="dash-fuzzy-spotlight" class="glass-card fuzzy-spotlight-card level-good">
+              <div class="spotlight-header">
+                <div class="spotlight-title-group">
+                  <div class="spotlight-brain-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
+                  </div>
+                  <div>
+                    <div class="spotlight-heading-row">
+                      <h2>Fuzzy Logic Performance Engine</h2>
+                      <span class="spotlight-demo-pill"><span class="pulse-dot"></span> Simulated Fuzzy Inference</span>
                     </div>
+                    <p class="spotlight-sub">Real-time rule-based evaluation translating turbine RPM, DC voltage, and battery health into shelter lighting readiness.</p>
+                  </div>
+                </div>
+
+                <div class="spotlight-actions">
+                  <div class="quick-state-pills" role="group" aria-label="Quick Fuzzy State Demo">
+                    <span class="quick-state-label">Test:</span>
+                    <button type="button" class="quick-state-btn good active" data-quick-scenario="normal">Good</button>
+                    <button type="button" class="quick-state-btn moderate" data-quick-scenario="slow">Moderate</button>
+                    <button type="button" class="quick-state-btn poor" data-quick-scenario="stopped">Poor</button>
+                  </div>
+                  <button type="button" class="btn btn-primary" data-nav="fuzzy">
+                    <span>Open What-If Lab</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="spotlight-body-grid">
+                <!-- Col 1: Grand Illuminated Score Gauge -->
+                <div class="spotlight-gauge-col">
+                  <div class="spotlight-gauge-wrap">
+                    <svg class="circular-gauge spotlight" viewBox="0 0 180 180">
+                      <circle class="gauge-bg" cx="90" cy="90" r="72" />
+                      <circle id="dash-fuzzy-arc" class="gauge-progress" cx="90" cy="90" r="72" />
+                    </svg>
+                    <div class="gauge-center">
+                      <span class="spotlight-score-kicker">FUZZY SCORE</span>
+                      <strong id="dash-fuzzy-score" class="spotlight-score-num">85.4</strong>
+                      <span id="dash-fuzzy-label" class="gauge-sub-center good">Good</span>
+                    </div>
+                  </div>
+                  <div id="dash-fuzzy-badge" class="spotlight-verdict-pill good">
+                    <span class="verdict-dot"></span>
+                    <span>Good Performance</span>
+                  </div>
+                  <p id="dash-fuzzy-desc" class="spotlight-verdict-copy">
+                    Optimal hydro generation &amp; healthy shelter battery reserve.
+                  </p>
+                </div>
+
+                <!-- Col 2: Live 3-Input Fuzzy Memberships & Active Rule -->
+                <div class="spotlight-inputs-col">
+                  <span class="spotlight-col-label">Live Fuzzified Sensor Inputs</span>
+
+                  <div class="spotlight-input-row">
+                    <div class="si-top">
+                      <span class="si-name">Turbine RPM</span>
+                      <div class="si-right">
+                        <strong id="dash-fuzzy-rpm">142 RPM</strong>
+                        <span id="dash-fuzzy-rpm-tag" class="fuzzy-set-tag good">Normal</span>
+                      </div>
+                    </div>
+                    <div class="soft-bar-track"><div id="dash-fuzzy-rpm-bar" class="soft-bar-fill blue" style="width:78%"></div></div>
+                  </div>
+
+                  <div class="spotlight-input-row">
+                    <div class="si-top">
+                      <span class="si-name">Generator DC Voltage</span>
+                      <div class="si-right">
+                        <strong id="dash-fuzzy-volt">12.6 V</strong>
+                        <span id="dash-fuzzy-volt-tag" class="fuzzy-set-tag good">Normal</span>
+                      </div>
+                    </div>
+                    <div class="soft-bar-track"><div id="dash-fuzzy-volt-bar" class="soft-bar-fill sky" style="width:84%"></div></div>
+                  </div>
+
+                  <div class="spotlight-input-row">
+                    <div class="si-top">
+                      <span class="si-name">Shelter Battery Voltage</span>
+                      <div class="si-right">
+                        <strong id="dash-fuzzy-batt">12.8 V</strong>
+                        <span id="dash-fuzzy-batt-tag" class="fuzzy-set-tag good">Normal</span>
+                      </div>
+                    </div>
+                    <div class="soft-bar-track"><div id="dash-fuzzy-batt-bar" class="soft-bar-fill mint" style="width:88%"></div></div>
+                  </div>
+
+                  <div class="spotlight-rule-card">
+                    <div class="rule-card-head">
+                      <span>Dominant Active Rule</span>
+                      <code id="dash-fuzzy-top-mu">&mu; = 0.92</code>
+                    </div>
+                    <p id="dash-fuzzy-top-rule">IF RPM is Normal AND Voltage is Normal AND Battery is Normal &rarr; Good Performance</p>
+                  </div>
+                </div>
+
+                <!-- Col 3: 3-Tier Classification Highlight -->
+                <div class="spotlight-tiers-col">
+                  <span class="spotlight-col-label">Performance Classification</span>
+
+                  <div id="dash-tier-good" class="mini-tier good active clickable-card" data-quick-scenario="normal" role="button" tabindex="0" title="Simulate Good Performance">
+                    <div class="mini-tier-dot good"></div>
+                    <div class="mini-tier-copy">
+                      <strong>Good Performance</strong>
+                      <span>Full shelter lighting &amp; active charging</span>
+                    </div>
+                    <span class="mini-tier-range">75–100</span>
+                  </div>
+
+                  <div id="dash-tier-moderate" class="mini-tier moderate clickable-card" data-quick-scenario="slow" role="button" tabindex="0" title="Simulate Moderate Performance">
+                    <div class="mini-tier-dot moderate"></div>
+                    <div class="mini-tier-copy">
+                      <strong>Moderate Performance</strong>
+                      <span>Lighter flow &bull; battery buffering active</span>
+                    </div>
+                    <span class="mini-tier-range">45–74</span>
+                  </div>
+
+                  <div id="dash-tier-poor" class="mini-tier poor clickable-card" data-quick-scenario="stopped" role="button" tabindex="0" title="Simulate Poor Performance">
+                    <div class="mini-tier-dot poor"></div>
+                    <div class="mini-tier-copy">
+                      <strong>Poor Performance</strong>
+                      <span>Low output or battery &bull; inspect channel</span>
+                    </div>
+                    <span class="mini-tier-range">0–44</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6 Crisp FlowHub-Style KPI Monitoring Cards -->
+            <div class="metrics-grid">
+              <!-- 1. Turbine RPM -->
+              <article class="glass-card kpi-card clickable-card" data-nav="monitoring" data-focus-sensor="rpm" role="button" tabindex="0" title="Inspect live Turbine RPM telemetry">
+                <div class="kpi-top">
+                  <div class="kpi-icon sky">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </div>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <span class="kpi-label">Turbine RPM</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-rpm-val" class="kpi-value">142</strong>
+                  <span class="kpi-unit">RPM</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-rpm-delta" class="kpi-delta up">&#8599; +2.0</span>
+                  <span id="dash-rpm-hint" class="kpi-hint">steady rotation</span>
+                </div>
+              </article>
+
+              <!-- 2. DC Voltage -->
+              <article class="glass-card kpi-card clickable-card" data-nav="monitoring" data-focus-sensor="voltage" role="button" tabindex="0" title="Inspect live Generator DC Voltage">
+                <div class="kpi-top">
+                  <div class="kpi-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <span class="kpi-label">DC Voltage</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-voltage-val" class="kpi-value">12.6</strong>
+                  <span class="kpi-unit">V</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-voltage-delta" class="kpi-delta up">&#8599; +0.2V</span>
+                  <span id="dash-volt-hint" class="kpi-hint">regulated 12V bus</span>
+                </div>
+              </article>
+
+              <!-- 3. Current -->
+              <article class="glass-card kpi-card clickable-card" data-nav="monitoring" data-focus-sensor="current" role="button" tabindex="0" title="Inspect live Output Current">
+                <div class="kpi-top">
+                  <div class="kpi-icon indigo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <span class="kpi-label">Current</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-current-val" class="kpi-value">2.8</strong>
+                  <span class="kpi-unit">A</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-current-delta" class="kpi-delta up">&#8599; +0.1A</span>
+                  <span id="dash-curr-hint" class="kpi-hint">smooth charge draw</span>
+                </div>
+              </article>
+
+              <!-- 4. Electrical Power -->
+              <article class="glass-card kpi-card clickable-card" data-nav="monitoring" data-focus-sensor="power" role="button" tabindex="0" title="Inspect live Electrical Power output">
+                <div class="kpi-top">
+                  <div class="kpi-icon mint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M13 6l-5 7h4l-1 5 5-7h-4l1-5z"/></svg>
+                  </div>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <span class="kpi-label">Electrical Power</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-power-val" class="kpi-value">35.3</strong>
+                  <span class="kpi-unit">W</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-power-delta" class="kpi-delta up">&#8599; +1.5W</span>
+                  <span id="dash-power-hint" class="kpi-hint">powers shelter LEDs</span>
+                </div>
+              </article>
+
+              <!-- 5. Battery Status -->
+              <article class="glass-card kpi-card clickable-card" data-nav="monitoring" data-focus-sensor="battery" role="button" tabindex="0" title="Inspect live Shelter Battery status">
+                <div class="kpi-top">
+                  <div class="kpi-icon amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="9" height="4" rx="0.5" fill="currentColor"/></svg>
+                  </div>
+                  <span id="dash-battery-pill" class="status-badge good">Normal</span>
+                </div>
+                <span class="kpi-label">Battery Status</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-battery-val" class="kpi-value">12.8</strong>
+                  <span class="kpi-unit">V</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-battery-pct" class="kpi-hint">86% reserve &bull; demo</span>
+                </div>
+              </article>
+
+              <!-- 6. Total Energy Generated -->
+              <article class="glass-card kpi-card clickable-card" data-nav="history" role="button" tabindex="0" title="View Historical Generation Records">
+                <div class="kpi-top">
+                  <div class="kpi-icon teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/><circle cx="12" cy="12" r="4"/></svg>
+                  </div>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <span class="kpi-label">Total Energy</span>
+                <div class="kpi-value-row">
+                  <strong id="dash-energy-val" class="kpi-value">1.24</strong>
+                  <span class="kpi-unit">kWh</span>
+                </div>
+                <div class="kpi-trend-row">
+                  <span id="dash-energy-wh" class="kpi-hint">1,240 Wh generated today</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Middle 2-Column Row (FlowHub Table + Dual-Line Chart Rhythm) -->
+            <div class="dash-mid-grid">
+              <!-- Live Subsystem Health Table (Inspired by Inventory Levels by Warehouse) -->
+              <article class="glass-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Micro-Hydro Subsystem Levels</h3>
+                    <span class="card-sub-demo">Live capacity &amp; operating headroom (Demo data)</span>
+                  </div>
+                  <button type="button" class="text-link-btn" data-nav="monitoring">Live View &rarr;</button>
+                </div>
+
+                <div class="subsystem-table-wrap">
+                  <table class="subsystem-table">
+                    <thead>
+                      <tr>
+                        <th>Subsystem</th>
+                        <th>Status</th>
+                        <th>Capacity Level</th>
+                        <th class="right">Reading</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Waterwheel Rotor</strong></td>
+                        <td><span class="inline-dot" id="sub-dot-rpm"></span><span id="sub-state-rpm">Optimal</span></td>
+                        <td>
+                          <div class="progress-cell">
+                            <div class="soft-bar-track"><div id="sub-bar-rpm" class="soft-bar-fill blue" style="width:71%"></div></div>
+                            <span id="sub-pct-rpm">71%</span>
+                          </div>
+                        </td>
+                        <td class="right mono" id="sub-val-rpm">142 RPM</td>
+                      </tr>
+                      <tr>
+                        <td><strong>DC Generator Bus</strong></td>
+                        <td><span class="inline-dot" id="sub-dot-volt"></span><span id="sub-state-volt">Stable</span></td>
+                        <td>
+                          <div class="progress-cell">
+                            <div class="soft-bar-track"><div id="sub-bar-volt" class="soft-bar-fill sky" style="width:84%"></div></div>
+                            <span id="sub-pct-volt">84%</span>
+                          </div>
+                        </td>
+                        <td class="right mono" id="sub-val-volt">12.6 V</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Power Conversion</strong></td>
+                        <td><span class="inline-dot" id="sub-dot-power"></span><span id="sub-state-power">Active</span></td>
+                        <td>
+                          <div class="progress-cell">
+                            <div class="soft-bar-track"><div id="sub-bar-power" class="soft-bar-fill mint" style="width:71%"></div></div>
+                            <span id="sub-pct-power">71%</span>
+                          </div>
+                        </td>
+                        <td class="right mono" id="sub-val-power">35.3 W</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Shelter Battery Bank</strong></td>
+                        <td><span class="inline-dot" id="sub-dot-batt"></span><span id="sub-state-batt">Normal</span></td>
+                        <td>
+                          <div class="progress-cell">
+                            <div class="soft-bar-track"><div id="sub-bar-batt" class="soft-bar-fill mint" style="width:86%"></div></div>
+                            <span id="sub-pct-batt">86%</span>
+                          </div>
+                        </td>
+                        <td class="right mono" id="sub-val-batt">12.8 V</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Shelter LED Array</strong></td>
+                        <td><span class="inline-dot" id="sub-dot-light"></span><span id="sub-state-light">Illuminated</span></td>
+                        <td>
+                          <div class="progress-cell">
+                            <div class="soft-bar-track"><div id="sub-bar-light" class="soft-bar-fill warm" style="width:100%"></div></div>
+                            <span id="sub-pct-light">3/3 LEDs</span>
+                          </div>
+                        </td>
+                        <td class="right mono" id="sub-val-light">18.0 W</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <!-- Power & RPM Trend Chart (Inspired by Stock Movement) -->
+              <article class="glass-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Power &amp; RPM Trend</h3>
+                    <span class="card-sub-demo">Simulated turbine generation curve</span>
                   </div>
                   <select id="dash-trend-range" class="compact-select">
                     <option value="24h">Last 24 Hours</option>
@@ -355,906 +675,781 @@
                     <option value="live">Live Stream</option>
                   </select>
                 </div>
-                <div class="chart-box hero-chart-box">
+                <div class="chart-box mid-chart">
                   <canvas id="dashPowerTrendChart"></canvas>
                 </div>
-              </div>
+              </article>
             </div>
-          </div>
 
-          <!-- 6 Core Monitoring Cards -->
-          <div class="section-header-strip">
-            <h2 class="section-heading">Live Telemetry Overview</h2>
-            <span class="demo-disclaimer-inline">All sensor readings shown below are simulated JavaScript DEMO DATA</span>
-          </div>
-
-          <div class="metrics-grid">
-            <!-- 1. Turbine RPM -->
-            <article class="glass-card metric-card accent-cyan">
-              <div class="metric-top">
-                <div class="metric-icon cyan">
-                  <svg class="spin-slow" id="rpm-rotor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4m-2.93-7.07-2.83 2.83m-8.48 8.48-2.83 2.83m0-14.14 2.83 2.83m8.48 8.48 2.83 2.83"/></svg>
-                </div>
-                <span class="metric-label">Turbine RPM</span>
-                <span class="demo-tag">DEMO</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-rpm-val" class="metric-value">142</span>
-                <span class="metric-unit">RPM</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-rpm-delta" class="metric-delta up">&#9650; +2.0</span>
-                <div class="mini-bar-track"><div id="dash-rpm-bar" class="mini-bar-fill cyan" style="width: 71%"></div></div>
-              </div>
-            </article>
-
-            <!-- 2. Voltage -->
-            <article class="glass-card metric-card accent-blue">
-              <div class="metric-top">
-                <div class="metric-icon blue">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </div>
-                <span class="metric-label">DC Voltage</span>
-                <span class="demo-tag">DEMO</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-voltage-val" class="metric-value">12.6</span>
-                <span class="metric-unit">V</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-voltage-delta" class="metric-delta up">&#9650; +0.2 V</span>
-                <div class="mini-bar-track"><div id="dash-voltage-bar" class="mini-bar-fill blue" style="width: 84%"></div></div>
-              </div>
-            </article>
-
-            <!-- 3. Current -->
-            <article class="glass-card metric-card accent-indigo">
-              <div class="metric-top">
-                <div class="metric-icon indigo">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                </div>
-                <span class="metric-label">Current</span>
-                <span class="demo-tag">DEMO</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-current-val" class="metric-value">2.8</span>
-                <span class="metric-unit">A</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-current-delta" class="metric-delta up">&#9650; +0.1 A</span>
-                <div class="mini-bar-track"><div id="dash-current-bar" class="mini-bar-fill indigo" style="width: 62%"></div></div>
-              </div>
-            </article>
-
-            <!-- 4. Electrical Power -->
-            <article class="glass-card metric-card accent-emerald">
-              <div class="metric-top">
-                <div class="metric-icon emerald">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M13 6l-5 7h4l-1 5 5-7h-4l1-5z"/></svg>
-                </div>
-                <span class="metric-label">Electrical Power</span>
-                <span class="demo-tag">DEMO</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-power-val" class="metric-value">35.3</span>
-                <span class="metric-unit">W</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-power-delta" class="metric-delta up">&#9650; +1.5 W</span>
-                <div class="mini-bar-track"><div id="dash-power-bar" class="mini-bar-fill emerald" style="width: 71%"></div></div>
-              </div>
-            </article>
-
-            <!-- 5. Battery Status -->
-            <article class="glass-card metric-card accent-amber">
-              <div class="metric-top">
-                <div class="metric-icon amber">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="9" height="4" rx="0.5" fill="currentColor"/></svg>
-                </div>
-                <span class="metric-label">Battery Status</span>
-                <span id="dash-battery-pill" class="status-badge good">Normal</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-battery-val" class="metric-value">12.8</span>
-                <span class="metric-unit">V</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-battery-pct" class="metric-sub-text">86% Charge &bull; DEMO</span>
-                <div class="mini-bar-track"><div id="dash-battery-bar" class="mini-bar-fill emerald" style="width: 86%"></div></div>
-              </div>
-            </article>
-
-            <!-- 6. Total Energy Generated -->
-            <article class="glass-card metric-card accent-teal">
-              <div class="metric-top">
-                <div class="metric-icon teal">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/><circle cx="12" cy="12" r="4"/></svg>
-                </div>
-                <span class="metric-label">Total Energy</span>
-                <span class="demo-tag">DEMO</span>
-              </div>
-              <div class="metric-value-row">
-                <span id="dash-energy-val" class="metric-value">1.24</span>
-                <span class="metric-unit">kWh</span>
-              </div>
-              <div class="metric-footer">
-                <span id="dash-energy-wh" class="metric-sub-text">1,240 Wh Today</span>
-                <div class="mini-bar-track"><div id="dash-energy-bar" class="mini-bar-fill teal" style="width: 78%"></div></div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Bottom 3-Column Analytics Row -->
-          <div class="dashboard-bottom-grid">
-            <!-- Fuzzy Logic Summary Card -->
-            <article class="glass-card fuzzy-summary-card">
-              <div class="card-header-row">
-                <div class="card-title-group">
-                  <span class="card-icon-badge emerald">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-                  </span>
+            <!-- 2-Column Analytics Row (System Alerts + Voltage & Battery Stability) -->
+            <div class="dashboard-bottom-grid two-col">
+              <!-- 1. Recent Alerts Card (Inspired by Low-Stock Alerts) -->
+              <article class="glass-card">
+                <div class="card-header-row">
                   <div>
-                    <h3>Fuzzy Logic Performance</h3>
-                    <span class="card-sub-demo">Simulated JS Classification</span>
+                    <h3>System Alerts</h3>
+                    <span class="card-sub-demo">Sample event highlights</span>
                   </div>
+                  <button type="button" class="text-link-btn" data-nav="alerts">View All &rarr;</button>
                 </div>
-                <button type="button" class="text-link-btn" data-nav="fuzzy">Details &rarr;</button>
-              </div>
+                <div id="dash-recent-alerts" class="recent-alerts-list"></div>
+              </article>
 
-              <div class="fuzzy-mini-body">
-                <div class="gauge-wrap">
-                  <svg class="circular-gauge" viewBox="0 0 140 140">
-                    <circle class="gauge-bg" cx="70" cy="70" r="56" />
-                    <circle id="dash-fuzzy-arc" class="gauge-progress" cx="70" cy="70" r="56" />
-                  </svg>
-                  <div class="gauge-center">
-                    <strong id="dash-fuzzy-label" class="gauge-grade good">Good</strong>
-                    <span id="dash-fuzzy-score" class="gauge-score">85%</span>
-                  </div>
-                </div>
-
-                <div class="fuzzy-mini-details">
-                  <div id="dash-fuzzy-badge" class="fuzzy-status-pill good">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Good Performance</span>
-                  </div>
-                  <p class="fuzzy-based-title">Based on live demo inputs:</p>
-                  <ul class="fuzzy-input-list">
-                    <li><span class="check-dot"></span> RPM: <strong id="dash-fuzzy-rpm">142 RPM</strong></li>
-                    <li><span class="check-dot"></span> Voltage: <strong id="dash-fuzzy-volt">12.6 V</strong></li>
-                    <li><span class="check-dot"></span> Battery: <strong id="dash-fuzzy-batt">12.8 V</strong></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="fuzzy-mini-note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                <span id="dash-fuzzy-desc">The turbine is operating at a good performance level for shelter lighting.</span>
-              </div>
-            </article>
-
-            <!-- Output & Battery Performance Chart -->
-            <article class="glass-card">
-              <div class="card-header-row">
-                <div class="card-title-group">
-                  <span class="card-icon-badge teal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>
-                  </span>
+              <!-- 2. Voltage & Battery Stability Chart -->
+              <article class="glass-card">
+                <div class="card-header-row">
                   <div>
                     <h3>Voltage &amp; Battery Stability</h3>
-                    <span class="card-sub-demo">Demo Data &bull; Recent Samples</span>
+                    <span class="card-sub-demo">Live simulated samples</span>
                   </div>
+                  <button type="button" class="text-link-btn" data-nav="history">History &rarr;</button>
                 </div>
-                <button type="button" class="text-link-btn" data-nav="monitoring">Live View &rarr;</button>
+                <div class="chart-box">
+                  <canvas id="dashStabilityChart"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <!-- Horizontal Energy Flow Pipeline (Inspired Directly by FlowHub "Supply Chain Overview") -->
+            <article id="dash-energy-flow" class="glass-card pipeline-overview-card flow-running">
+              <div class="card-header-row">
+                <div>
+                  <h3>Micro-Hydropower Energy Flow</h3>
+                  <span class="card-sub-demo">End-to-end recyclable turbine path from river intake to shelter lighting</span>
+                </div>
+                <span id="dash-flow-badge" class="healthy-pill good"><span class="pill-dot"></span> Healthy</span>
               </div>
-              <div class="chart-box">
-                <canvas id="dashStabilityChart"></canvas>
+
+              <div class="pipeline-stepper">
+                <div class="step-node clickable-card" data-action="cycle-turbine" role="button" tabindex="0" title="Click to cycle irrigation canal flow">
+                  <div class="step-circle mint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>
+                  </div>
+                  <strong>Water Intake</strong>
+                  <span id="pipe-intake-txt">Steady Flow</span>
+                </div>
+
+                <div class="step-arrow"><span class="arrow-pulse"></span></div>
+
+                <div class="step-node clickable-card" data-nav="monitoring" data-focus-sensor="rpm" role="button" tabindex="0" title="View live Wheel RPM">
+                  <div class="step-circle sky">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+                  </div>
+                  <strong>Recyclable Wheel</strong>
+                  <span id="pipe-rpm-txt">142 RPM</span>
+                </div>
+
+                <div class="step-arrow"><span class="arrow-pulse"></span></div>
+
+                <div class="step-node clickable-card" data-nav="monitoring" data-focus-sensor="power" role="button" tabindex="0" title="View live DC Generator Output">
+                  <div class="step-circle blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <strong>DC Generator</strong>
+                  <span id="pipe-power-txt">35.3 W Output</span>
+                </div>
+
+                <div class="step-arrow"><span class="arrow-pulse"></span></div>
+
+                <div class="step-node clickable-card" data-nav="monitoring" data-focus-sensor="battery" role="button" tabindex="0" title="View live Battery Bank">
+                  <div class="step-circle teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="9" height="4" rx="0.5" fill="currentColor"/></svg>
+                  </div>
+                  <strong>Battery Bank</strong>
+                  <span id="pipe-batt-txt">12.8 V Normal</span>
+                </div>
+
+                <div class="step-arrow warm"><span class="arrow-pulse"></span></div>
+
+                <div class="step-node clickable-card" data-action="toggle-shelter-load" role="button" tabindex="0" title="Click to toggle Shelter LED Lighting mode">
+                  <div id="pipe-bulb-circle" class="step-circle warm lit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                  </div>
+                  <strong>Shelter Lighting</strong>
+                  <span id="pipe-light-txt">3 LED Lamps On</span>
+                </div>
               </div>
             </article>
+          </section>
 
-            <!-- Recent Alerts -->
-            <article class="glass-card">
-              <div class="card-header-row">
-                <div class="card-title-group">
-                  <span class="card-icon-badge amber">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                  </span>
-                  <div>
-                    <h3>Recent Alerts</h3>
-                    <span class="card-sub-demo">Sample System Events</span>
-                  </div>
+          <!-- =====================================================
+               PAGE 2: REAL-TIME MONITORING
+          ====================================================== -->
+          <section id="page-monitoring" class="page-section">
+            <div class="dash-page-header">
+              <div>
+                <h1 class="dash-main-title">Real-Time Monitoring</h1>
+                <p class="dash-main-sub">Continuous simulated sensor telemetry from the micro-hydropower station.</p>
+              </div>
+              <div class="dash-header-controls">
+                <button type="button" id="mon-turbine-power-btn" class="btn btn-secondary" title="Start or Stop simulated turbine wheel">
+                  <span id="mon-turbine-power-text">Stop Turbine</span>
+                </button>
+                <button type="button" id="mon-toggle-stream-btn" class="btn btn-primary">
+                  <span id="mon-stream-btn-text">Pause Stream</span>
+                </button>
+                <button type="button" id="mon-log-snapshot-btn" class="btn btn-ghost" title="Save current live reading to Historical Records">
+                  <span>Log to History</span>
+                </button>
+                <select id="mon-scenario-select" class="pill-select">
+                  <option value="normal">Scenario: Normal Operation</option>
+                  <option value="slow">Scenario: Low Water Flow</option>
+                  <option value="low_battery">Scenario: Low Battery</option>
+                  <option value="stopped">Scenario: Turbine Stopped</option>
+                  <option value="offline">Scenario: ESP32 Disconnected</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="info-banner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <div>
+                <strong>Simulated IoT Live Stream (Prototype Demo):</strong> Readings are generated by a modular JavaScript irrigation-hydro simulator structured for future ESP32 HTTP/WebSocket integration — click any status tile below to simulate live hardware events.
+              </div>
+            </div>
+
+            <!-- Interactive Connectivity & Operational Status Strip -->
+            <div class="status-strip-grid">
+              <div id="tile-turbine" class="glass-card status-tile clickable-card" data-action="cycle-turbine" role="button" tabindex="0" title="Click to cycle Turbine state (Running / Slow / Stopped)">
+                <span class="status-tile-label">Turbine Status</span>
+                <div class="status-tile-val">
+                  <span id="mon-turbine-dot" class="live-dot good"></span>
+                  <strong id="mon-turbine-status">Running</strong>
                 </div>
-                <button type="button" class="text-link-btn" data-nav="alerts">View All &rarr;</button>
+                <span id="mon-turbine-sub" class="status-tile-sub">Smooth, steady rotation</span>
               </div>
-              <div id="dash-recent-alerts" class="recent-alerts-list"></div>
-            </article>
-          </div>
-        </section>
 
-        <!-- =====================================================
-             PAGE 2: REAL-TIME MONITORING
-        ====================================================== -->
-        <section id="page-monitoring" class="page-section">
-          <div class="page-title-bar">
-            <div>
-              <h1 class="page-title">Real-Time Monitoring</h1>
-              <p class="page-subtitle">Continuous simulated telemetry stream from the recyclable micro-hydropower unit.</p>
-            </div>
-            <div class="page-actions-row">
-              <button type="button" id="mon-toggle-stream-btn" class="btn btn-primary">
-                <span id="mon-stream-btn-text">Pause Simulation</span>
-              </button>
-              <select id="mon-scenario-select" class="glass-select dark-text">
-                <option value="normal">Scenario: Normal Operation</option>
-                <option value="slow">Scenario: Low Water Flow</option>
-                <option value="low_battery">Scenario: Low Battery</option>
-                <option value="stopped">Scenario: Turbine Stopped</option>
-                <option value="offline">Scenario: ESP32 Disconnected</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="info-banner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <div>
-              <strong>Simulated Real-Time Data (Frontend Prototype):</strong> Values automatically fluctuate every few seconds via JavaScript to demonstrate live IoT monitoring behavior. These readings are <em>not</em> fetched from physical ESP32 hardware.
-            </div>
-          </div>
-
-          <!-- Connectivity & Operational Status Strip -->
-          <div class="status-strip-grid">
-            <div class="glass-card status-tile">
-              <span class="status-tile-label">Turbine Status</span>
-              <div class="status-tile-val">
-                <span id="mon-turbine-dot" class="live-dot good"></span>
-                <strong id="mon-turbine-status">Running</strong>
+              <div id="tile-esp" class="glass-card status-tile clickable-card" data-action="toggle-esp32" role="button" tabindex="0" title="Click to simulate ESP32 disconnect / reconnect">
+                <span class="status-tile-label">ESP32 Connection</span>
+                <div class="status-tile-val">
+                  <span id="mon-esp-dot" class="live-dot good"></span>
+                  <strong id="mon-esp-status">Connected</strong>
+                </div>
+                <span id="mon-esp-sub" class="status-tile-sub">Simulated Wi-Fi RSSI: -58 dBm</span>
               </div>
-              <span id="mon-turbine-sub" class="status-tile-sub">Optimal hydro rotation</span>
-            </div>
 
-            <div class="glass-card status-tile">
-              <span class="status-tile-label">ESP32 Connection</span>
-              <div class="status-tile-val">
-                <span id="mon-esp-dot" class="live-dot good"></span>
-                <strong id="mon-esp-status">Connected</strong>
+              <div id="tile-net" class="glass-card status-tile clickable-card" data-action="toggle-internet" role="button" tabindex="0" title="Click to simulate Internet outage / reconnect">
+                <span class="status-tile-label">Internet Connection</span>
+                <div class="status-tile-val">
+                  <span id="mon-net-dot" class="live-dot good"></span>
+                  <strong id="mon-net-status">Connected</strong>
+                </div>
+                <span id="mon-net-sub" class="status-tile-sub">Simulated Cloud Sync Active</span>
               </div>
-              <span id="mon-esp-sub" class="status-tile-sub">Simulated Wi-Fi RSSI: -58 dBm</span>
-            </div>
 
-            <div class="glass-card status-tile">
-              <span class="status-tile-label">Internet Connection</span>
-              <div class="status-tile-val">
-                <span id="mon-net-dot" class="live-dot good"></span>
-                <strong id="mon-net-status">Connected</strong>
+              <div id="tile-light" class="glass-card status-tile clickable-card" data-action="toggle-shelter-load" role="button" tabindex="0" title="Click to toggle Shelter LED Load (3 LEDs / Eco / Off)">
+                <span class="status-tile-label">Shelter Lighting Load</span>
+                <div class="status-tile-val">
+                  <span id="mon-light-dot" class="live-dot good"></span>
+                  <strong id="mon-light-status">Powered (3 LED Bulbs)</strong>
+                </div>
+                <span id="mon-light-sub" class="status-tile-sub">12V DC Battery-Buffered Bus</span>
               </div>
-              <span id="mon-net-sub" class="status-tile-sub">Simulated Cloud Sync Active</span>
             </div>
 
-            <div class="glass-card status-tile">
-              <span class="status-tile-label">Shelter Lighting Load</span>
-              <div class="status-tile-val">
-                <span id="mon-light-dot" class="live-dot good"></span>
-                <strong id="mon-light-status">Powered (3 LED Bulbs)</strong>
+            <!-- 5 Live Telemetry Cards -->
+            <div class="monitoring-cards-grid">
+              <div id="mon-card-rpm" class="glass-card live-sensor-card">
+                <div class="sensor-header">
+                  <span>Turbine RPM</span>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <div class="sensor-big-val"><span id="mon-rpm-val">142</span> <small>RPM</small></div>
+                <div class="soft-bar-track tall"><div id="mon-rpm-meter" class="soft-bar-fill blue" style="width:71%"></div></div>
+                <div class="sensor-range"><span>0</span><span>Target 115–180</span><span>200</span></div>
               </div>
-              <span id="mon-light-sub" class="status-tile-sub">12V DC Battery-Buffered Bus</span>
-            </div>
-          </div>
 
-          <!-- 5 Live Sensor Cards with Progress Bars -->
-          <div class="monitoring-cards-grid">
-            <div class="glass-card live-sensor-card">
-              <div class="sensor-header">
-                <span>Turbine RPM</span>
-                <span class="demo-tag">DEMO</span>
+              <div id="mon-card-voltage" class="glass-card live-sensor-card">
+                <div class="sensor-header">
+                  <span>Generator Voltage</span>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <div class="sensor-big-val"><span id="mon-voltage-val">12.6</span> <small>V DC</small></div>
+                <div class="soft-bar-track tall"><div id="mon-voltage-meter" class="soft-bar-fill sky" style="width:78%"></div></div>
+                <div class="sensor-range"><span>0 V</span><span>Nominal 12 V</span><span>16 V</span></div>
               </div>
-              <div class="sensor-big-val"><span id="mon-rpm-val">142</span> <small>RPM</small></div>
-              <div class="sensor-meter"><div id="mon-rpm-meter" class="sensor-meter-fill cyan" style="width:71%"></div></div>
-              <div class="sensor-range"><span>0 RPM</span><span>Target: 110–180</span><span>200 RPM</span></div>
-            </div>
 
-            <div class="glass-card live-sensor-card">
-              <div class="sensor-header">
-                <span>Generator Voltage</span>
-                <span class="demo-tag">DEMO</span>
+              <div id="mon-card-current" class="glass-card live-sensor-card">
+                <div class="sensor-header">
+                  <span>Output Current</span>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <div class="sensor-big-val"><span id="mon-current-val">2.8</span> <small>A</small></div>
+                <div class="soft-bar-track tall"><div id="mon-current-meter" class="soft-bar-fill indigo" style="width:56%"></div></div>
+                <div class="sensor-range"><span>0 A</span><span>Nominal 2.5 A</span><span>5.0 A</span></div>
               </div>
-              <div class="sensor-big-val"><span id="mon-voltage-val">12.6</span> <small>V DC</small></div>
-              <div class="sensor-meter"><div id="mon-voltage-meter" class="sensor-meter-fill blue" style="width:78%"></div></div>
-              <div class="sensor-range"><span>0 V</span><span>Nominal: 12.0 V</span><span>16 V</span></div>
-            </div>
 
-            <div class="glass-card live-sensor-card">
-              <div class="sensor-header">
-                <span>Output Current</span>
-                <span class="demo-tag">DEMO</span>
+              <div id="mon-card-power" class="glass-card live-sensor-card">
+                <div class="sensor-header">
+                  <span>Electrical Power</span>
+                  <span class="kpi-demo-chip">Demo</span>
+                </div>
+                <div class="sensor-big-val"><span id="mon-power-val">35.3</span> <small>W</small></div>
+                <div class="soft-bar-track tall"><div id="mon-power-meter" class="soft-bar-fill mint" style="width:70%"></div></div>
+                <div class="sensor-range"><span>0 W</span><span>Rated 50 W</span><span>60 W</span></div>
               </div>
-              <div class="sensor-big-val"><span id="mon-current-val">2.8</span> <small>A</small></div>
-              <div class="sensor-meter"><div id="mon-current-meter" class="sensor-meter-fill indigo" style="width:56%"></div></div>
-              <div class="sensor-range"><span>0 A</span><span>Nominal: 2.5 A</span><span>5.0 A</span></div>
-            </div>
 
-            <div class="glass-card live-sensor-card">
-              <div class="sensor-header">
-                <span>Electrical Power</span>
-                <span class="demo-tag">DEMO</span>
+              <div id="mon-card-battery" class="glass-card live-sensor-card">
+                <div class="sensor-header">
+                  <span>Battery Voltage</span>
+                  <span id="mon-battery-pill" class="status-badge good">Normal</span>
+                </div>
+                <div class="sensor-big-val"><span id="mon-battery-val">12.8</span> <small>V</small></div>
+                <div class="soft-bar-track tall"><div id="mon-battery-meter" class="soft-bar-fill mint" style="width:86%"></div></div>
+                <div class="sensor-range"><span>10.5 V</span><span>Healthy &ge;12.2 V</span><span>14.0 V</span></div>
               </div>
-              <div class="sensor-big-val"><span id="mon-power-val">35.3</span> <small>W</small></div>
-              <div class="sensor-meter"><div id="mon-power-meter" class="sensor-meter-fill emerald" style="width:70%"></div></div>
-              <div class="sensor-range"><span>0 W</span><span>Rated: 50 W</span><span>60 W</span></div>
             </div>
 
-            <div class="glass-card live-sensor-card">
-              <div class="sensor-header">
-                <span>Battery Voltage</span>
-                <span id="mon-battery-pill" class="status-badge good">Normal</span>
-              </div>
-              <div class="sensor-big-val"><span id="mon-battery-val">12.8</span> <small>V</small></div>
-              <div class="sensor-meter"><div id="mon-battery-meter" class="sensor-meter-fill emerald" style="width:86%"></div></div>
-              <div class="sensor-range"><span>10.5 V</span><span>Healthy: &ge;12.2 V</span><span>14.0 V</span></div>
-            </div>
-          </div>
-
-          <!-- Real-Time Waveform Chart + Live Telemetry Log -->
-          <div class="monitoring-lower-grid">
-            <div class="glass-card">
-              <div class="card-header-row">
-                <div class="card-title-group">
-                  <span class="card-icon-badge blue">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  </span>
+            <!-- Live Waveform + Packet Feed -->
+            <div class="monitoring-lower-grid">
+              <div class="glass-card">
+                <div class="card-header-row">
                   <div>
                     <h3>Live Simulated Telemetry Stream</h3>
-                    <span class="card-sub-demo">Updating live &bull; Power (W), Voltage (V), and RPM</span>
+                    <span class="card-sub-demo">Rolling Power (W), Voltage (V), and RPM readings</span>
                   </div>
+                  <span id="mon-last-updated" class="timestamp-chip">Updated just now</span>
                 </div>
-                <span id="mon-last-updated" class="timestamp-chip">Updated just now</span>
+                <div class="chart-box tall">
+                  <canvas id="monLiveChart"></canvas>
+                </div>
               </div>
-              <div class="chart-box tall">
-                <canvas id="monLiveChart"></canvas>
-              </div>
-            </div>
 
-            <div class="glass-card">
-              <div class="card-header-row">
-                <div class="card-title-group">
-                  <span class="card-icon-badge teal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  </span>
+              <div class="glass-card">
+                <div class="card-header-row">
                   <div>
-                    <h3>Live Packet Log</h3>
-                    <span class="card-sub-demo">Simulated ESP32 JSON Payloads</span>
+                    <h3>Simulated ESP32 Packets</h3>
+                    <span class="card-sub-demo">Sample telemetry payload stream</span>
                   </div>
+                  <button type="button" id="mon-clear-packets-btn" class="text-link-btn">Clear Log</button>
                 </div>
-              </div>
-              <div id="mon-packet-log" class="packet-log-list"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- =====================================================
-             PAGE 3: HISTORICAL RECORDS
-        ====================================================== -->
-        <section id="page-history" class="page-section">
-          <div class="page-title-bar">
-            <div>
-              <h1 class="page-title">Historical Records</h1>
-              <p class="page-subtitle">Explore sample turbine generation logs, battery trends, and past Fuzzy Logic evaluations.</p>
-            </div>
-            <div class="page-actions-row">
-              <div class="segmented-control" role="tablist" aria-label="Timeframe view">
-                <button type="button" class="seg-btn active" data-period="daily">Daily</button>
-                <button type="button" class="seg-btn" data-period="weekly">Weekly</button>
-                <button type="button" class="seg-btn" data-period="monthly">Monthly</button>
-              </div>
-              <button type="button" id="hist-export-btn" class="btn btn-secondary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Export CSV</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Filter Bar -->
-          <div class="glass-card filter-bar">
-            <div class="filter-group">
-              <label for="hist-start-date">From Date</label>
-              <input type="date" id="hist-start-date" class="glass-input" />
-            </div>
-            <div class="filter-group">
-              <label for="hist-end-date">To Date</label>
-              <input type="date" id="hist-end-date" class="glass-input" />
-            </div>
-            <div class="filter-group">
-              <label for="hist-perf-filter">Performance Class</label>
-              <select id="hist-perf-filter" class="glass-input">
-                <option value="all">All Classifications</option>
-                <option value="Good Performance">Good Performance</option>
-                <option value="Moderate Performance">Moderate Performance</option>
-                <option value="Poor Performance">Poor Performance</option>
-              </select>
-            </div>
-            <div class="filter-actions">
-              <button type="button" id="hist-apply-filter" class="btn btn-primary">Apply Filter</button>
-              <button type="button" id="hist-reset-filter" class="btn btn-ghost">Reset</button>
-            </div>
-          </div>
-
-          <!-- Summary Stats -->
-          <div class="hist-kpi-grid">
-            <div class="glass-card hist-kpi">
-              <span class="hist-kpi-label">Average RPM</span>
-              <strong id="hist-avg-rpm">-- RPM</strong>
-              <span class="demo-tag">DEMO</span>
-            </div>
-            <div class="glass-card hist-kpi">
-              <span class="hist-kpi-label">Average Voltage</span>
-              <strong id="hist-avg-volt">-- V</strong>
-              <span class="demo-tag">DEMO</span>
-            </div>
-            <div class="glass-card hist-kpi">
-              <span class="hist-kpi-label">Peak Power Output</span>
-              <strong id="hist-peak-power">-- W</strong>
-              <span class="demo-tag">DEMO</span>
-            </div>
-            <div class="glass-card hist-kpi">
-              <span class="hist-kpi-label">Good Performance Rate</span>
-              <strong id="hist-good-rate">--%</strong>
-              <span class="demo-tag">DEMO</span>
-            </div>
-          </div>
-
-          <!-- Historical Charts -->
-          <div class="history-charts-grid">
-            <div class="glass-card">
-              <div class="card-header-row">
-                <div>
-                  <h3>Power Generation &amp; Turbine RPM</h3>
-                  <span id="hist-chart1-sub" class="card-sub-demo">Daily Sample Records (DEMO DATA)</span>
-                </div>
-              </div>
-              <div class="chart-box">
-                <canvas id="histPowerChart"></canvas>
+                <div id="mon-packet-log" class="packet-log-list"></div>
               </div>
             </div>
+          </section>
 
-            <div class="glass-card">
-              <div class="card-header-row">
-                <div>
-                  <h3>Voltage, Current &amp; Battery History</h3>
-                  <span id="hist-chart2-sub" class="card-sub-demo">Daily Electrical Profile (DEMO DATA)</span>
-                </div>
-              </div>
-              <div class="chart-box">
-                <canvas id="histBatteryChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Historical Records Table -->
-          <div class="glass-card table-card">
-            <div class="card-header-row">
+          <!-- =====================================================
+               PAGE 3: HISTORICAL RECORDS
+          ====================================================== -->
+          <section id="page-history" class="page-section">
+            <div class="dash-page-header">
               <div>
-                <h3>Recorded Telemetry &amp; Performance Log</h3>
-                <span id="hist-table-count" class="card-sub-demo">Showing sample records</span>
+                <h1 class="dash-main-title">Historical Records</h1>
+                <p class="dash-main-sub">Explore sample generation history, battery voltage trends, and past performance grades.</p>
               </div>
-              <span class="demo-tag">SAMPLE JS DATA</span>
+              <div class="dash-header-controls">
+                <div class="segmented-control" role="tablist" aria-label="Timeframe view">
+                  <button type="button" class="seg-btn active" data-period="daily">Daily</button>
+                  <button type="button" class="seg-btn" data-period="weekly">Weekly</button>
+                  <button type="button" class="seg-btn" data-period="monthly">Monthly</button>
+                </div>
+                <button type="button" id="hist-export-btn" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export CSV</span>
+                </button>
+              </div>
             </div>
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Date / Period</th>
-                    <th>Turbine RPM</th>
-                    <th>Voltage (V)</th>
-                    <th>Current (A)</th>
-                    <th>Power (W)</th>
-                    <th>Battery (V)</th>
-                    <th>Performance Classification</th>
-                  </tr>
-                </thead>
-                <tbody id="hist-table-body"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
-        <!-- =====================================================
-             PAGE 4: FUZZY LOGIC ASSESSMENT
-        ====================================================== -->
-        <section id="page-fuzzy" class="page-section">
-          <div class="page-title-bar">
-            <div>
-              <h1 class="page-title">Fuzzy Logic Performance Assessment</h1>
-              <p class="page-subtitle">Rule-based evaluation of micro-hydropower generation and shelter battery health.</p>
+            <div class="glass-card filter-bar">
+              <div class="filter-group">
+                <label for="hist-start-date">From Date</label>
+                <input type="date" id="hist-start-date" class="glass-input" />
+              </div>
+              <div class="filter-group">
+                <label for="hist-end-date">To Date</label>
+                <input type="date" id="hist-end-date" class="glass-input" />
+              </div>
+              <div class="filter-group">
+                <label for="hist-perf-filter">Performance Class</label>
+                <select id="hist-perf-filter" class="glass-input">
+                  <option value="all">All Classifications</option>
+                  <option value="Good Performance">Good Performance</option>
+                  <option value="Moderate Performance">Moderate Performance</option>
+                  <option value="Poor Performance">Poor Performance</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button type="button" id="hist-apply-filter" class="btn btn-primary">Apply Filter</button>
+                <button type="button" id="hist-reset-filter" class="btn btn-ghost">Reset</button>
+              </div>
             </div>
-            <div class="page-actions-row">
-              <label class="toggle-switch-pill">
-                <input type="checkbox" id="fuzzy-manual-toggle" />
-                <span class="toggle-slider"></span>
-                <span>Interactive What-If Mode</span>
-              </label>
-            </div>
-          </div>
 
-          <div class="info-banner warning-tint">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div>
-              <strong>Simulated Fuzzy Logic Demonstration:</strong> This assessment uses simplified JavaScript membership functions and rule logic for prototype demonstration only — it is <em>not</em> connected to an actual Python Fuzzy Logic engine.
+            <div class="hist-kpi-grid">
+              <div class="glass-card hist-kpi">
+                <span class="hist-kpi-label">Average Turbine RPM</span>
+                <strong id="hist-avg-rpm">-- RPM</strong>
+                <span class="hist-kpi-note">Sample period mean</span>
+              </div>
+              <div class="glass-card hist-kpi">
+                <span class="hist-kpi-label">Average DC Voltage</span>
+                <strong id="hist-avg-volt">-- V</strong>
+                <span class="hist-kpi-note">Across filtered records</span>
+              </div>
+              <div class="glass-card hist-kpi">
+                <span class="hist-kpi-label">Peak Power Output</span>
+                <strong id="hist-peak-power">-- W</strong>
+                <span class="hist-kpi-note">Highest recorded sample</span>
+              </div>
+              <div class="glass-card hist-kpi">
+                <span id="hist-rate-label" class="hist-kpi-label">Performance Rate</span>
+                <strong id="hist-good-rate">--%</strong>
+                <span id="hist-rate-note" class="hist-kpi-note">Time in optimal class</span>
+              </div>
             </div>
-          </div>
 
-          <!-- Top Fuzzy Result + Inputs Grid -->
-          <div class="fuzzy-main-grid">
-            <!-- Left: Score Gauge & Classification -->
-            <div class="glass-card fuzzy-result-card">
+            <div class="history-charts-grid">
+              <div class="glass-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Power Generation &amp; Turbine RPM</h3>
+                    <span id="hist-chart1-sub" class="card-sub-demo">Daily sample records (Demo data)</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="histPowerChart"></canvas>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Voltage, Current &amp; Battery History</h3>
+                    <span id="hist-chart2-sub" class="card-sub-demo">Daily electrical profile (Demo data)</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="histBatteryChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card table-card">
               <div class="card-header-row">
                 <div>
-                  <h3>Current Classification</h3>
-                  <span class="card-sub-demo">Simulated Fuzzy Inference Output</span>
+                  <h3>Recorded Telemetry &amp; Performance Log</h3>
+                  <span id="hist-table-count" class="card-sub-demo">Showing sample records</span>
                 </div>
-                <span id="fuzzy-mode-tag" class="demo-tag">SYNCED LIVE</span>
+                <span class="kpi-demo-chip">Sample Data</span>
               </div>
-
-              <div class="fuzzy-hero-gauge">
-                <svg class="circular-gauge large" viewBox="0 0 180 180">
-                  <circle class="gauge-bg" cx="90" cy="90" r="74" />
-                  <circle id="fuzzy-page-arc" class="gauge-progress" cx="90" cy="90" r="74" />
-                </svg>
-                <div class="gauge-center large">
-                  <span class="gauge-caption">Performance Score</span>
-                  <strong id="fuzzy-page-score" class="gauge-big-num">85.4</strong>
-                  <span class="gauge-max">/ 100</span>
-                </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date / Period</th>
+                      <th>Turbine RPM</th>
+                      <th>Voltage (V)</th>
+                      <th>Current (A)</th>
+                      <th>Power (W)</th>
+                      <th>Battery (V)</th>
+                      <th>Performance Classification</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hist-table-body"></tbody>
+                </table>
               </div>
+            </div>
+          </section>
 
-              <div id="fuzzy-classification-banner" class="classification-banner good">
-                <strong id="fuzzy-classification-title">Good Performance</strong>
-                <span id="fuzzy-classification-sub">Optimal hydro generation &amp; healthy shelter battery reserve</span>
+          <!-- =====================================================
+               PAGE 4: FUZZY LOGIC ASSESSMENT
+          ====================================================== -->
+          <section id="page-fuzzy" class="page-section">
+            <div class="dash-page-header">
+              <div>
+                <h1 class="dash-main-title">Fuzzy Logic Performance Assessment</h1>
+                <p class="dash-main-sub">Rule-based evaluation of turbine rotation, voltage stability, and shelter battery health.</p>
               </div>
-
-              <div class="fuzzy-explanation-box">
-                <h4>Classification Explanation</h4>
-                <p id="fuzzy-explanation-text">
-                  Turbine speed, generator DC voltage, and battery storage are all within nominal operating ranges. The system can reliably sustain shelter lighting loads while recharging the battery bank.
-                </p>
+              <div class="dash-header-controls">
+                <label class="toggle-switch-pill">
+                  <input type="checkbox" id="fuzzy-manual-toggle" />
+                  <span class="toggle-slider"></span>
+                  <span>Interactive What-If Sliders</span>
+                </label>
               </div>
             </div>
 
-            <!-- Right: Fuzzy Inputs & Membership Functions -->
-            <div class="glass-card fuzzy-inputs-card">
-              <div class="card-header-row">
-                <div>
-                  <h3>Fuzzy Input Parameters</h3>
-                  <span class="card-sub-demo">Toggle "Interactive What-If Mode" above to drag sliders manually</span>
-                </div>
-                <button type="button" id="fuzzy-reset-sliders" class="btn btn-ghost hidden">Reset to Live</button>
+            <div class="info-banner warning-tint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div>
+                <strong>Simulated Fuzzy Logic Demonstration:</strong> Classifications are computed in JavaScript using simplified membership functions and rule logic for prototype presentation — not an external Python Fuzzy Logic backend.
               </div>
+            </div>
 
-              <div class="fuzzy-slider-group">
-                <div class="slider-header">
-                  <label for="fuzzy-rpm-slider">Turbine RPM Input</label>
-                  <div class="slider-readout">
-                    <strong id="fuzzy-rpm-readout">142 RPM</strong>
-                    <span id="fuzzy-rpm-set" class="fuzzy-set-tag good">Normal / High</span>
+            <div class="fuzzy-main-grid">
+              <div class="glass-card fuzzy-result-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Current Assessment</h3>
+                    <span class="card-sub-demo">Simulated Fuzzy Logic score</span>
+                  </div>
+                  <span id="fuzzy-mode-tag" class="kpi-demo-chip">Synced Live</span>
+                </div>
+
+                <div class="fuzzy-hero-gauge">
+                  <svg class="circular-gauge large" viewBox="0 0 180 180">
+                    <circle class="gauge-bg" cx="90" cy="90" r="74" />
+                    <circle id="fuzzy-page-arc" class="gauge-progress" cx="90" cy="90" r="74" />
+                  </svg>
+                  <div class="gauge-center large">
+                    <span class="gauge-caption">Score</span>
+                    <strong id="fuzzy-page-score" class="gauge-big-num">85.4</strong>
+                    <span class="gauge-max">out of 100</span>
                   </div>
                 </div>
-                <input type="range" id="fuzzy-rpm-slider" min="0" max="200" step="1" value="142" disabled />
-                <div class="membership-bars">
-                  <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-rpm-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-rpm-low-val">0.00</em></div>
-                  <div class="mem-row"><span>Moderate</span><div class="mem-track"><div id="mem-rpm-med" class="mem-fill moderate" style="width:20%"></div></div><em id="mem-rpm-med-val">0.20</em></div>
-                  <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-rpm-high" class="mem-fill good" style="width:80%"></div></div><em id="mem-rpm-high-val">0.80</em></div>
+
+                <div id="fuzzy-classification-banner" class="classification-banner good">
+                  <strong id="fuzzy-classification-title">Good Performance</strong>
+                  <span id="fuzzy-classification-sub">Optimal hydro generation &amp; healthy shelter battery reserve</span>
+                </div>
+
+                <div class="fuzzy-explanation-box">
+                  <h4>What This Means for the Shelter</h4>
+                  <p id="fuzzy-explanation-text">
+                    Turbine speed, generator DC voltage, and battery storage are comfortably in nominal range. Shelter LED lamps stay brightly lit while surplus energy tops up the battery.
+                  </p>
                 </div>
               </div>
 
-              <div class="fuzzy-slider-group">
-                <div class="slider-header">
-                  <label for="fuzzy-volt-slider">Generator Voltage Input</label>
-                  <div class="slider-readout">
-                    <strong id="fuzzy-volt-readout">12.6 V</strong>
-                    <span id="fuzzy-volt-set" class="fuzzy-set-tag good">Normal</span>
+              <div class="glass-card fuzzy-inputs-card">
+                <div class="card-header-row">
+                  <div>
+                    <h3>Fuzzy Input Parameters</h3>
+                    <span class="card-sub-demo">Toggle "Interactive What-If Sliders" above to test custom conditions</span>
+                  </div>
+                  <button type="button" id="fuzzy-reset-sliders" class="btn btn-ghost hidden">Reset to Live</button>
+                </div>
+
+                <div class="fuzzy-slider-group">
+                  <div class="slider-header">
+                    <label for="fuzzy-rpm-slider">Turbine RPM Input</label>
+                    <div class="slider-readout">
+                      <strong id="fuzzy-rpm-readout">142 RPM</strong>
+                      <span id="fuzzy-rpm-set" class="fuzzy-set-tag good">Normal</span>
+                    </div>
+                  </div>
+                  <input type="range" id="fuzzy-rpm-slider" min="0" max="200" step="1" value="142" disabled />
+                  <div class="membership-bars">
+                    <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-rpm-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-rpm-low-val">0.00</em></div>
+                    <div class="mem-row"><span>Moderate</span><div class="mem-track"><div id="mem-rpm-med" class="mem-fill moderate" style="width:20%"></div></div><em id="mem-rpm-med-val">0.20</em></div>
+                    <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-rpm-high" class="mem-fill good" style="width:80%"></div></div><em id="mem-rpm-high-val">0.80</em></div>
                   </div>
                 </div>
-                <input type="range" id="fuzzy-volt-slider" min="0" max="16" step="0.1" value="12.6" disabled />
-                <div class="membership-bars">
-                  <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-volt-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-volt-low-val">0.00</em></div>
-                  <div class="mem-row"><span>Moderate</span><div class="mem-track"><div id="mem-volt-med" class="mem-fill moderate" style="width:15%"></div></div><em id="mem-volt-med-val">0.15</em></div>
-                  <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-volt-high" class="mem-fill good" style="width:85%"></div></div><em id="mem-volt-high-val">0.85</em></div>
-                </div>
-              </div>
 
-              <div class="fuzzy-slider-group">
-                <div class="slider-header">
-                  <label for="fuzzy-batt-slider">Battery Voltage Input</label>
-                  <div class="slider-readout">
-                    <strong id="fuzzy-batt-readout">12.8 V</strong>
-                    <span id="fuzzy-batt-set" class="fuzzy-set-tag good">Normal</span>
+                <div class="fuzzy-slider-group">
+                  <div class="slider-header">
+                    <label for="fuzzy-volt-slider">Generator Voltage Input</label>
+                    <div class="slider-readout">
+                      <strong id="fuzzy-volt-readout">12.6 V</strong>
+                      <span id="fuzzy-volt-set" class="fuzzy-set-tag good">Normal</span>
+                    </div>
+                  </div>
+                  <input type="range" id="fuzzy-volt-slider" min="0" max="16" step="0.1" value="12.6" disabled />
+                  <div class="membership-bars">
+                    <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-volt-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-volt-low-val">0.00</em></div>
+                    <div class="mem-row"><span>Moderate</span><div class="mem-track"><div id="mem-volt-med" class="mem-fill moderate" style="width:15%"></div></div><em id="mem-volt-med-val">0.15</em></div>
+                    <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-volt-high" class="mem-fill good" style="width:85%"></div></div><em id="mem-volt-high-val">0.85</em></div>
                   </div>
                 </div>
-                <input type="range" id="fuzzy-batt-slider" min="10.0" max="14.2" step="0.1" value="12.8" disabled />
-                <div class="membership-bars">
-                  <div class="mem-row"><span>Critical</span><div class="mem-track"><div id="mem-batt-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-batt-low-val">0.00</em></div>
-                  <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-batt-med" class="mem-fill moderate" style="width:10%"></div></div><em id="mem-batt-med-val">0.10</em></div>
-                  <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-batt-high" class="mem-fill good" style="width:90%"></div></div><em id="mem-batt-high-val">0.90</em></div>
+
+                <div class="fuzzy-slider-group">
+                  <div class="slider-header">
+                    <label for="fuzzy-batt-slider">Battery Voltage Input</label>
+                    <div class="slider-readout">
+                      <strong id="fuzzy-batt-readout">12.8 V</strong>
+                      <span id="fuzzy-batt-set" class="fuzzy-set-tag good">Normal</span>
+                    </div>
+                  </div>
+                  <input type="range" id="fuzzy-batt-slider" min="10.0" max="14.2" step="0.1" value="12.8" disabled />
+                  <div class="membership-bars">
+                    <div class="mem-row"><span>Critical</span><div class="mem-track"><div id="mem-batt-low" class="mem-fill poor" style="width:0%"></div></div><em id="mem-batt-low-val">0.00</em></div>
+                    <div class="mem-row"><span>Low</span><div class="mem-track"><div id="mem-batt-med" class="mem-fill moderate" style="width:10%"></div></div><em id="mem-batt-med-val">0.10</em></div>
+                    <div class="mem-row"><span>Normal</span><div class="mem-track"><div id="mem-batt-high" class="mem-fill good" style="width:90%"></div></div><em id="mem-batt-high-val">0.90</em></div>
+                  </div>
+                </div>
+
+                <div class="active-rules-box">
+                  <h4>Active Simulated Rules</h4>
+                  <ul id="fuzzy-active-rules" class="rules-list"></ul>
                 </div>
               </div>
+            </div>
 
-              <div class="active-rules-box">
-                <h4>Active Simulated Fuzzy Rules</h4>
-                <ul id="fuzzy-active-rules" class="rules-list"></ul>
+            <div class="classification-tiers-grid">
+              <article id="tier-good" class="glass-card tier-card good active-tier clickable-card" data-fuzzy-preset="good" role="button" tabindex="0" title="Click to load Good Performance fuzzy values">
+                <div class="tier-header">
+                  <span class="tier-dot good"></span>
+                  <h3>Good Performance</h3>
+                  <span class="tier-score-range">75 – 100</span>
+                </div>
+                <p>Normal turbine speed (&ge;115 RPM), stable DC voltage (&ge;11.8 V), and healthy battery reserve (&ge;12.2 V). Full shelter lighting supported with active recharging.</p>
+              </article>
+
+              <article id="tier-moderate" class="glass-card tier-card moderate clickable-card" data-fuzzy-preset="moderate" role="button" tabindex="0" title="Click to load Moderate Performance fuzzy values">
+                <div class="tier-header">
+                  <span class="tier-dot moderate"></span>
+                  <h3>Moderate Performance</h3>
+                  <span class="tier-score-range">45 – 74</span>
+                </div>
+                <p>Lower river flow reducing speed (60–114 RPM) or voltage (8.5–11.7 V), or a slightly drained battery (11.5–12.1 V). Lighting stays on while battery reserve is watched.</p>
+              </article>
+
+              <article id="tier-poor" class="glass-card tier-card poor clickable-card" data-fuzzy-preset="poor" role="button" tabindex="0" title="Click to load Poor Performance fuzzy values">
+                <div class="tier-header">
+                  <span class="tier-dot poor"></span>
+                  <h3>Poor Performance</h3>
+                  <span class="tier-score-range">0 – 44</span>
+                </div>
+                <p>Critically slow or stalled wheel (&lt;60 RPM), low voltage (&lt;8.5 V), or critical battery (&lt;11.5 V). Recommend inspecting the water channel and conserving lighting.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- =====================================================
+               PAGE 5: ALERTS & NOTIFICATIONS
+          ====================================================== -->
+          <section id="page-alerts" class="page-section">
+            <div class="dash-page-header">
+              <div>
+                <h1 class="dash-main-title">Alerts &amp; Notifications</h1>
+                <p class="dash-main-sub">Actionable system notices for turbine speed, battery voltage, and IoT link status.</p>
+              </div>
+              <div class="dash-header-controls">
+                <button type="button" id="alerts-clear-read-btn" class="btn btn-ghost">Clear Read</button>
+                <button type="button" id="alerts-mark-read-btn" class="btn btn-secondary">Mark All Read</button>
+                <button type="button" id="alerts-test-btn" class="btn btn-primary">Simulate Sample Alert</button>
               </div>
             </div>
-          </div>
 
-          <!-- Three Performance Classifications Reference Cards -->
-          <div class="classification-tiers-grid">
-            <article id="tier-good" class="glass-card tier-card good active-tier">
-              <div class="tier-header">
-                <span class="tier-dot good"></span>
-                <h3>Good Performance</h3>
-                <span class="tier-score-range">75 – 100 pts</span>
+            <div class="alert-summary-grid">
+              <div class="glass-card alert-stat critical clickable-card" data-alert-filter="critical" role="button" tabindex="0" title="Filter Critical alerts">
+                <span class="alert-stat-label">Critical Attention</span>
+                <strong id="alert-count-critical">0</strong>
               </div>
-              <p>Normal turbine RPM (&ge;115 RPM), stable DC voltage (&ge;11.8 V), and healthy battery reserve (&ge;12.2 V). Full shelter lighting supported with surplus charging.</p>
-            </article>
-
-            <article id="tier-moderate" class="glass-card tier-card moderate">
-              <div class="tier-header">
-                <span class="tier-dot moderate"></span>
-                <h3>Moderate Performance</h3>
-                <span class="tier-score-range">45 – 74 pts</span>
+              <div class="glass-card alert-stat warning clickable-card" data-alert-filter="warning" role="button" tabindex="0" title="Filter Warning alerts">
+                <span class="alert-stat-label">Warnings to Watch</span>
+                <strong id="alert-count-warning">0</strong>
               </div>
-              <p>Reduced water flow causing moderate RPM (60–114 RPM), voltage (8.5–11.7 V), or lowered battery voltage (11.5–12.1 V). Shelter lighting remains active with lower recharge margin.</p>
-            </article>
-
-            <article id="tier-poor" class="glass-card tier-card poor">
-              <div class="tier-header">
-                <span class="tier-dot poor"></span>
-                <h3>Poor Performance</h3>
-                <span class="tier-score-range">0 – 44 pts</span>
+              <div class="glass-card alert-stat normal clickable-card" data-alert-filter="normal" role="button" tabindex="0" title="Filter Normal events">
+                <span class="alert-stat-label">Healthy Confirmations</span>
+                <strong id="alert-count-normal">0</strong>
               </div>
-              <p>Critically low or stopped turbine (&lt;60 RPM), insufficient voltage (&lt;8.5 V), or critical battery (&lt;11.5 V). Immediate channel inspection or load conservation advised.</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- =====================================================
-             PAGE 5: ALERTS & NOTIFICATIONS
-        ====================================================== -->
-        <section id="page-alerts" class="page-section">
-          <div class="page-title-bar">
-            <div>
-              <h1 class="page-title">Alerts &amp; Notifications</h1>
-              <p class="page-subtitle">Sample system alerts for turbine health, battery voltage, and IoT connectivity.</p>
-            </div>
-            <div class="page-actions-row">
-              <button type="button" id="alerts-mark-read-btn" class="btn btn-secondary">Mark All Read</button>
-              <button type="button" id="alerts-test-btn" class="btn btn-primary">Simulate Sample Alert</button>
-            </div>
-          </div>
-
-          <!-- Alert Summary Counters -->
-          <div class="alert-summary-grid">
-            <div class="glass-card alert-stat critical">
-              <span class="alert-stat-label">Critical Alerts</span>
-              <strong id="alert-count-critical">0</strong>
-            </div>
-            <div class="glass-card alert-stat warning">
-              <span class="alert-stat-label">Warning Alerts</span>
-              <strong id="alert-count-warning">0</strong>
-            </div>
-            <div class="glass-card alert-stat normal">
-              <span class="alert-stat-label">Normal Events</span>
-              <strong id="alert-count-normal">0</strong>
-            </div>
-          </div>
-
-          <!-- Alert Filter Pills -->
-          <div class="alerts-filter-row">
-            <button type="button" class="filter-pill active" data-alert-filter="all">All Alerts</button>
-            <button type="button" class="filter-pill" data-alert-filter="critical">Critical</button>
-            <button type="button" class="filter-pill" data-alert-filter="warning">Warning</button>
-            <button type="button" class="filter-pill" data-alert-filter="normal">Normal</button>
-          </div>
-
-          <!-- Alerts List -->
-          <div id="alerts-full-list" class="alerts-full-list"></div>
-        </section>
-
-        <!-- =====================================================
-             PAGE 6: SETTINGS
-        ====================================================== -->
-        <section id="page-settings" class="page-section">
-          <div class="page-title-bar">
-            <div>
-              <h1 class="page-title">Settings</h1>
-              <p class="page-subtitle">Manage profile preferences, monitoring thresholds, and prototype simulation controls.</p>
-            </div>
-          </div>
-
-          <div class="settings-grid">
-            <!-- User Profile -->
-            <div class="glass-card settings-card">
-              <h3>User Profile</h3>
-              <p class="settings-desc">Update operator details shown in the dashboard interface (stored locally in browser).</p>
-              <form id="profile-settings-form" class="settings-form">
-                <div class="form-group">
-                  <label for="set-fullname">Full Name</label>
-                  <input type="text" id="set-fullname" class="glass-input" value="Engr. Alex Rivera" />
-                </div>
-                <div class="form-group">
-                  <label for="set-email">Email Address</label>
-                  <input type="email" id="set-email" class="glass-input" value="admin@hydromonitor.demo" />
-                </div>
-                <div class="form-group">
-                  <label for="set-site">Shelter Installation Site</label>
-                  <input type="text" id="set-site" class="glass-input" value="Barangay Riverside Emergency Shelter #1" />
-                </div>
-                <button type="submit" class="btn btn-primary">Save Profile</button>
-              </form>
             </div>
 
-            <!-- Change Password (Visual Prototype Only) -->
-            <div class="glass-card settings-card">
-              <div class="settings-title-row">
-                <h3>Change Password</h3>
-                <span class="demo-tag">VISUAL PROTOTYPE</span>
+            <div class="alerts-filter-row">
+              <button type="button" class="filter-pill active" data-alert-filter="all">All Alerts</button>
+              <button type="button" class="filter-pill" data-alert-filter="critical">Critical</button>
+              <button type="button" class="filter-pill" data-alert-filter="warning">Warning</button>
+              <button type="button" class="filter-pill" data-alert-filter="normal">Normal</button>
+            </div>
+
+            <div id="alerts-full-list" class="alerts-full-list"></div>
+          </section>
+
+          <!-- =====================================================
+               PAGE 6: SETTINGS
+          ====================================================== -->
+          <section id="page-settings" class="page-section">
+            <div class="dash-page-header">
+              <div>
+                <h1 class="dash-main-title">Settings</h1>
+                <p class="dash-main-sub">Manage operator profile, monitoring thresholds, and demo simulation preferences.</p>
               </div>
-              <p class="settings-desc">Demonstration interface only — no backend password storage is active.</p>
-              <form id="password-settings-form" class="settings-form">
-                <div class="form-group">
-                  <label for="set-curr-pass">Current Password</label>
-                  <input type="password" id="set-curr-pass" class="glass-input" placeholder="Enter current password" />
-                </div>
-                <div class="form-group">
-                  <label for="set-new-pass">New Password</label>
-                  <input type="password" id="set-new-pass" class="glass-input" placeholder="Minimum 6 characters" />
-                </div>
-                <div class="form-group">
-                  <label for="set-confirm-pass">Confirm New Password</label>
-                  <input type="password" id="set-confirm-pass" class="glass-input" placeholder="Re-enter new password" />
-                </div>
-                <button type="submit" class="btn btn-secondary">Update Password (Demo)</button>
-              </form>
             </div>
 
-            <!-- Monitoring Threshold Settings -->
-            <div class="glass-card settings-card">
-              <h3>Monitoring Threshold Settings</h3>
-              <p class="settings-desc">Customize thresholds used by the simulated Fuzzy Logic classifier and alert indicators.</p>
-              <form id="threshold-settings-form" class="settings-form">
-                <div class="form-row-2">
+            <div class="settings-grid">
+              <div class="glass-card settings-card">
+                <h3>User Profile</h3>
+                <p class="settings-desc">Update operator details displayed across the dashboard.</p>
+                <form id="profile-settings-form" class="settings-form">
                   <div class="form-group">
-                    <label for="thresh-min-rpm">Min Normal RPM</label>
-                    <input type="number" id="thresh-min-rpm" class="glass-input" value="115" min="40" max="180" />
-                  </div>
-                  <div class="form-group">
-                    <label for="thresh-min-volt">Min Normal Voltage (V)</label>
-                    <input type="number" id="thresh-min-volt" class="glass-input" value="11.8" step="0.1" min="5" max="14" />
-                  </div>
-                </div>
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="thresh-low-batt">Low Battery Warning (V)</label>
-                    <input type="number" id="thresh-low-batt" class="glass-input" value="12.1" step="0.1" min="10.5" max="13.0" />
+                    <label for="set-fullname">Full Name</label>
+                    <input type="text" id="set-fullname" class="glass-input" value="Alex Rivera" />
                   </div>
                   <div class="form-group">
-                    <label for="thresh-crit-batt">Critical Battery Alert (V)</label>
-                    <input type="number" id="thresh-crit-batt" class="glass-input" value="11.4" step="0.1" min="9.5" max="12.0" />
+                    <label for="set-email">Email Address</label>
+                    <input type="email" id="set-email" class="glass-input" value="admin@hydromonitor.demo" />
                   </div>
-                </div>
-                <div class="settings-btn-row">
-                  <button type="submit" class="btn btn-primary">Apply Thresholds</button>
-                  <button type="button" id="reset-thresholds-btn" class="btn btn-ghost">Reset Defaults</button>
-                </div>
-              </form>
-            </div>
-
-            <!-- Demo Data Controls -->
-            <div class="glass-card settings-card">
-              <div class="settings-title-row">
-                <h3>Demo Data Controls</h3>
-                <span class="demo-tag">PROTOTYPE CONTROLS</span>
+                  <div class="form-group">
+                    <label for="set-site">Shelter Installation Site</label>
+                    <input type="text" id="set-site" class="glass-input" value="Riverside Shelter #1" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
               </div>
-              <p class="settings-desc">Control how the frontend JavaScript simulator generates readings during your capstone demo.</p>
 
-              <div class="settings-control-list">
-                <div class="control-item">
-                  <div>
-                    <strong>Auto-Update Sample Readings</strong>
-                    <span>Periodically fluctuate live sensor data</span>
-                  </div>
-                  <label class="toggle-switch">
-                    <input type="checkbox" id="set-auto-update" checked />
-                    <span class="toggle-slider"></span>
-                  </label>
+              <div class="glass-card settings-card">
+                <div class="settings-title-row">
+                  <h3>Change Password</h3>
+                  <span class="kpi-demo-chip">Visual Prototype</span>
                 </div>
-
-                <div class="control-item">
-                  <div>
-                    <strong>Simulation Speed</strong>
-                    <span>Interval between live demo updates</span>
+                <p class="settings-desc">Visual demonstration only — no backend authentication or database is connected.</p>
+                <form id="password-settings-form" class="settings-form">
+                  <div class="form-group">
+                    <label for="set-curr-pass">Current Password</label>
+                    <input type="password" id="set-curr-pass" class="glass-input" placeholder="Enter current password" />
                   </div>
-                  <select id="set-update-interval" class="glass-input compact">
-                    <option value="2000">Every 2s</option>
-                    <option value="3000" selected>Every 3s</option>
-                    <option value="5000">Every 5s</option>
-                  </select>
+                  <div class="form-group">
+                    <label for="set-new-pass">New Password</label>
+                    <input type="password" id="set-new-pass" class="glass-input" placeholder="Minimum 6 characters" />
+                  </div>
+                  <div class="form-group">
+                    <label for="set-confirm-pass">Confirm New Password</label>
+                    <input type="password" id="set-confirm-pass" class="glass-input" placeholder="Re-enter new password" />
+                  </div>
+                  <button type="submit" class="btn btn-secondary">Update Password (Demo)</button>
+                </form>
+              </div>
+
+              <div class="glass-card settings-card">
+                <h3>Monitoring Threshold Settings</h3>
+                <p class="settings-desc">Adjust boundaries used by the simulated Fuzzy Logic engine and battery alerts.</p>
+                <form id="threshold-settings-form" class="settings-form">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="thresh-min-rpm">Min Normal RPM</label>
+                      <input type="number" id="thresh-min-rpm" class="glass-input" value="115" min="40" max="180" />
+                    </div>
+                    <div class="form-group">
+                      <label for="thresh-min-volt">Min Normal Voltage (V)</label>
+                      <input type="number" id="thresh-min-volt" class="glass-input" value="11.8" step="0.1" min="5" max="14" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="thresh-low-batt">Low Battery Warning (V)</label>
+                      <input type="number" id="thresh-low-batt" class="glass-input" value="12.1" step="0.1" min="10.5" max="13.0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="thresh-crit-batt">Critical Battery Alert (V)</label>
+                      <input type="number" id="thresh-crit-batt" class="glass-input" value="11.4" step="0.1" min="9.5" max="12.0" />
+                    </div>
+                  </div>
+                  <div class="settings-btn-row">
+                    <button type="submit" class="btn btn-primary">Apply Thresholds</button>
+                    <button type="button" id="reset-thresholds-btn" class="btn btn-ghost">Reset Defaults</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="glass-card settings-card">
+                <div class="settings-title-row">
+                  <h3>Demo Data Controls</h3>
+                  <span class="kpi-demo-chip">Simulator</span>
                 </div>
+                <p class="settings-desc">Control live demo simulation speed and scenario states during your capstone presentation.</p>
 
-                <div class="control-item">
-                  <div>
-                    <strong>Active Demo Scenario</strong>
-                    <span>Switch turbine &amp; battery condition</span>
+                <div class="settings-control-list">
+                  <div class="control-item">
+                    <div>
+                      <strong>Light Mode Appearance</strong>
+                      <span>Switch between Obsidian Dark and Warm Light theme</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="set-light-mode" />
+                      <span class="toggle-slider"></span>
+                    </label>
                   </div>
-                  <select id="set-scenario" class="glass-input compact">
-                    <option value="normal">Normal Flow (Good)</option>
-                    <option value="slow">Low Water Flow (Moderate)</option>
-                    <option value="low_battery">Low Battery (Warning)</option>
-                    <option value="stopped">Turbine Stopped (Poor)</option>
-                    <option value="offline">ESP32 Disconnected</option>
-                  </select>
+
+                  <div class="control-item">
+                    <div>
+                      <strong>Auto-Update Sample Readings</strong>
+                      <span>Periodically fluctuate simulated telemetry</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="set-auto-update" checked />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="control-item">
+                    <div>
+                      <strong>Simulation Speed</strong>
+                      <span>Interval between live demo updates</span>
+                    </div>
+                    <select id="set-update-interval" class="glass-input compact">
+                      <option value="2000">Every 2s</option>
+                      <option value="3000" selected>Every 3s</option>
+                      <option value="5000">Every 5s</option>
+                    </select>
+                  </div>
+
+                  <div class="control-item">
+                    <div>
+                      <strong>Active Demo Scenario</strong>
+                      <span>Preview normal, low flow, battery, or offline</span>
+                    </div>
+                    <select id="set-scenario" class="glass-input compact">
+                      <option value="normal">Normal Flow (Good)</option>
+                      <option value="slow">Low Water Flow (Moderate)</option>
+                      <option value="low_battery">Low Battery (Warning)</option>
+                      <option value="stopped">Turbine Stopped (Poor)</option>
+                      <option value="offline">ESP32 Disconnected</option>
+                    </select>
+                  </div>
+
+                  <div class="control-item">
+                    <div>
+                      <strong>Reset Prototype State</strong>
+                      <span>Restore default readings and sample alerts</span>
+                    </div>
+                    <button type="button" id="reset-demo-btn" class="btn btn-secondary">Reset Demo</button>
+                  </div>
                 </div>
+              </div>
 
-                <div class="control-item">
-                  <div>
-                    <strong>Reset Prototype State</strong>
-                    <span>Restore default readings and sample alerts</span>
+              <div class="glass-card settings-card full-span">
+                <h3>System Information</h3>
+                <div class="sys-info-grid">
+                  <div class="sys-info-item">
+                    <span>Capstone Project Title</span>
+                    <strong>Design and Development of an IoT-Based Recyclable Micro-Hydropower System with Fuzzy Logic Performance Monitoring for Shelter Lighting</strong>
                   </div>
-                  <button type="button" id="reset-demo-btn" class="btn btn-secondary">Reset Demo</button>
+                  <div class="sys-info-item">
+                    <span>Prototype Stack</span>
+                    <strong>Frontend-Only (HTML, CSS, Vanilla JavaScript, Chart.js)</strong>
+                  </div>
+                  <div class="sys-info-item">
+                    <span>Simulated Microcontroller</span>
+                    <strong>ESP32-WROOM-32 Wi-Fi Telemetry Node</strong>
+                  </div>
+                  <div class="sys-info-item">
+                    <span>Fuzzy Logic Module</span>
+                    <strong>Client-Side Simulated JS Rule Engine</strong>
+                  </div>
+                  <div class="sys-info-item">
+                    <span>Shelter Lighting Load</span>
+                    <strong>12V DC Recyclable Micro-Hydro LED Lighting Bus</strong>
+                  </div>
+                  <div class="sys-info-item">
+                    <span>Edition</span>
+                    <strong>HydroMonitor v2.0 &bull; Airy Glass Edition</strong>
+                  </div>
                 </div>
               </div>
             </div>
+          </section>
 
-            <!-- System Information -->
-            <div class="glass-card settings-card full-span">
-              <h3>System Information</h3>
-              <div class="sys-info-grid">
-                <div class="sys-info-item">
-                  <span>Project Title</span>
-                  <strong>Design and Development of an IoT-Based Recyclable Micro-Hydropower System with Fuzzy Logic Performance Monitoring for Shelter Lighting</strong>
-                </div>
-                <div class="sys-info-item">
-                  <span>Application Mode</span>
-                  <strong>Frontend Prototype Only (HTML, CSS, Vanilla JS, Chart.js)</strong>
-                </div>
-                <div class="sys-info-item">
-                  <span>Target Controller (Simulated)</span>
-                  <strong>ESP32-WROOM-32 Dual-Core Wi-Fi MCU</strong>
-                </div>
-                <div class="sys-info-item">
-                  <span>Fuzzy Logic Module</span>
-                  <strong>Simulated JS Rule Engine (Demo Visualization)</strong>
-                </div>
-                <div class="sys-info-item">
-                  <span>Target Load</span>
-                  <strong>12V DC Recyclable Micro-Hydro Shelter LED Lighting</strong>
-                </div>
-                <div class="sys-info-item">
-                  <span>Prototype Build</span>
-                  <strong>HydroMonitor v1.0 &bull; Capstone Defense Edition</strong>
-                </div>
-              </div>
+          <!-- Clean Light-Glass Footer -->
+          <footer class="app-footer">
+            <div class="footer-status-group">
+              <span class="footer-indicator">
+                <span id="footer-net-dot" class="footer-dot good"></span>
+                Internet: <strong id="footer-net-text">Connected</strong>
+              </span>
+              <span class="footer-sep">&bull;</span>
+              <span class="footer-indicator">
+                <span id="footer-esp-dot" class="footer-dot good"></span>
+                ESP32: <strong id="footer-esp-text">Online (Simulated)</strong>
+              </span>
+              <span class="footer-sep">&bull;</span>
+              <span class="footer-demo-note">Frontend Prototype &bull; Demo Data Only</span>
             </div>
-          </div>
-        </section>
-
-        <!-- Bottom Status Footer -->
-        <footer class="app-footer">
-          <div class="footer-status-group">
-            <span class="footer-indicator">
-              <span id="footer-net-dot" class="footer-dot good"></span>
-              Internet: <strong id="footer-net-text">Connected</strong>
-            </span>
-            <span class="footer-sep">|</span>
-            <span class="footer-indicator">
-              <span id="footer-esp-dot" class="footer-dot good"></span>
-              ESP32: <strong id="footer-esp-text">Online (Simulated)</strong>
-            </span>
-            <span class="footer-sep">|</span>
-            <span class="footer-demo-note">DEMO DATA PROTOTYPE</span>
-          </div>
-          <div class="footer-tagline">
-            Monitoring Water. Generating Power. Empowering Shelters.
-          </div>
-        </footer>
-      </main>
+            <div class="footer-tagline">
+              Monitoring Water. Generating Power. Empowering Shelters.
+            </div>
+          </footer>
+        </main>
+      </div>
     </div>
   </div>
 </body>
